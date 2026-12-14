@@ -6,5 +6,5 @@ class Config(AppConfig):
     name = "django_startup_command"
 
     def ready(self):
-        if settings.STARTUP_COMMAND:
+        if hasattr(settings,'STARTUP_COMMAND') and settings.STARTUP_COMMAND:
             call_command(settings.STARTUP_COMMAND)
